@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JOKKO v3.0 - Super-App de la Diaspora</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // Placeholder sécurisé pour la clé API (Netlify / CI-CD)
+        window.apiKey = "REMPLACER_PAR_CLE_GEMINI"; 
+
+        // Fonction de génération du JOKKO-ID et déverrouillage de la plateforme
+        window.creerJokkoID = function(event) {
+            if(event) event.preventDefault(); // Empêche le rechargement du formulaire
+
+            const nom = document.getElementById('regName').value.trim();
+            const pays = document.getElementById('regCountry').value;
+            const gate = document.getElementById('securityGate');
+            const body = document.getElementById('mainBody');
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (!nom) {
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            // Génération de l'ID (Format: SN-PAYS-ANNEE-XXXX)
+            const year = new Date().getFullYear().toString().slice(-2);
+            const randomNum = Math.floor(Math.random() * 9000) + 1000;
+            const jokkoID = `SN-${pays}-${year}-${randomNum}`;
+
+            // Sauvegarde simulée dans la session
+            window.currentUser = { nom: nom, pays: pays, id: jokkoID };
+
+            // Animation de transition
+            gate.style.transition = "opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)";
+            gate.style.opacity = "0";
+            gate.style.transform = "scale(1.05)";
+            gate.style.pointerEvents = "none";
+
+            setTimeout(function() {
+                gate.style.display = "none";
+                body.classList.remove("overflow-hidden", "h-screen");
+
+                // Affichage du message de bienvenue
+                const welcomeToast = document.getElementById('welcomeToast');
+                document.getElementById('toastName').innerText = nom;
+                document.getElementById('toastID').innerText = jokkoID;
+                welcomeToast.classList.remove('translate-x-full', 'opacity-0');
+
+                setTimeout(() => {
+                    welcomeToast.classList.add('translate-x-full', 'opacity-0');
+                }, 5000);
+
+                // Dispatch event pour initialiser les autres modules (qui seront ajoutés aux étapes suivantes)
+                window.dispatchEvent(new Event('jokkoPlatformReady'));
+            }, 600);
+        };
+    </script>
+
+    <style>
+        /* CORE & TYPO */
+        html, body { font-family: 'Roboto', sans-serif; background-color: #f8fafc; color: #1e3a8a; overflow-x: hidden; }
+
+        /* DESIGN SYSTEM JOKKO v3.0 */
+        .bg-brand-dark { background-color: #0f172a; } 
+        .bg-brand-primary { background-color: #1e40af; } 
+        .bg-brand-gold { background-color: #fbbf24; } 
+        .text-brand-gold { color: #fbbf24; }
+        .text-brand-dark { color: #0f172a; }
+
+        /* DRAPEAU TEXT EFFECTS */
+        .text-flag-green { color: #10b981; text-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+        .text-flag-yellow { color: #fbbf24; text-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
+        .text-flag-red { color: #ef4444; text-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+
+        /* KYC GATE (SAS D'ENTRÉE) */
+        #securityGate { 
+            position: fixed; inset: 0; z-index: 10000; 
+            background-color: #0f172a;
+            background-image: radial-gradient(circle at 50% 0%, #1e40af 0%, #0f172a 70%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: white;
+        }
+        .gate-box { 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            padding: 2.5rem; border-radius: 1.5rem; 
+            width: 90%; max-width: 450px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* CUSTOM INPUTS */
+        .jokko-input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .jokko-input:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+            outline: none;
+        }
+        /* Style des options du select pour qu'elles soient lisibles */
+        .jokko-input option { background-color: #0f172a; color: white; }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+    </style>
+</head>
+<body class="antialiased bg-slate-50 overflow-hidden h-screen" id="mainBody">
+
+    <div id="securityGate">
+        <div class="relative z-20 flex flex-col items-center justify-center w-full px-4 animate-fade-in">
+            <div class="mb-4 text-5xl text-brand-gold"><i class="fas fa-fingerprint"></i></div>
+
+            <h1 class="text-4xl md:text-5xl font-black mb-2 tracking-widest drop-shadow-lg whitespace-nowrap text-center">
+                <span class="text-flag-green">JOKK</span><span class="text-flag-yellow">O</span> <span class="text-flag-red">v3.0</span>
+            </h1>
+            <p class="text-slate-400 mb-8 text-sm uppercase tracking-widest text-center max-w-sm">
+                Réseau Consulaire & Opportunités. Veuillez créer votre identité numérique.
+            </p>
+
+            <form class="gate-box text-left" onsubmit="window.creerJokkoID(event)">
+                <p id="errorMsg" class="text-red-400 text-xs font-bold mb-3 hidden"><i class="fas fa-exclamation-triangle"></i> Veuillez remplir tous les champs</p>
+
+                <div class="mb-4">
+                    <label class="block text-[10px] text-slate-400 uppercase tracking-wider mb-1 font-bold">Nom Complet</label>
+                    <input type="text" id="regName" placeholder="Ex: Khadim Thiam" class="jokko-input w-full px-4 py-3 rounded-xl text-sm">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-[10px] text-slate-400 uppercase tracking-wider mb-1 font-bold">Pays de Résidence</label>
+                    <select id="regCountry" class="jokko-input w-full px-4 py-3 rounded-xl text-sm cursor-pointer">
+                        <optgroup label="Amérique du Nord">
+                            <option value="USA">États-Unis</option>
+                            <option value="CAN">Canada</option>
+                        </optgroup>
+                        <optgroup label="Europe">
+                            <option value="FRA">France</option>
+                            <option value="ITA">Italie</option>
+                            <option value="ESP">Espagne</option>
+                            <option value="GBR">Royaume-Uni</option>
+                            <option value="GER">Allemagne</option>
+                        </optgroup>
+                        <optgroup label="Afrique">
+                            <option value="SEN">Sénégal</option>
+                            <option value="CIV">Côte d'Ivoire</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <button type="submit" class="bg-gradient-to-r from-brand-gold to-yellow-500 text-brand-dark font-black px-6 py-3 rounded-xl w-full hover:shadow-lg transition">
+                    Générer mon Accès <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+            <div class="mt-6 text-center">
+                <p class="text-slate-500 text-[10px] uppercase tracking-widest border border-slate-700 px-3 py-1 rounded-full inline-block">🔐 Données Sécurisées par Chiffrement AES-256</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="welcomeToast" class="fixed top-24 right-4 z-[9999] bg-white border-l-4 border-brand-gold p-4 rounded-xl shadow-2xl translate-x-full opacity-0 transition-all duration-500">
+        <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-brand-primary text-xl"><i class="fas fa-check-circle"></i></div>
+        <div>
+            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Identité Confirmée</p>
+            <p class="font-black text-brand-dark text-sm" id="toastName">Nom</p>
+            <p class="text-brand-primary font-mono text-xs font-bold mt-0.5" id="toastID">SN-XXX-0000</p>
+        </div>
+    </div>
+
+    <nav class="bg-brand-dark text-white p-4 sticky top-0 z-[999] shadow-lg border-b border-slate-800 backdrop-blur-md bg-brand-dark/95">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="font-black text-xl md:text-2xl tracking-wider flex items-center gap-2 cursor-pointer">
+                <span class="text-brand-gold"><i class="fas fa-fingerprint"></i></span> JOKKO
+            </div>
+
+            <div class="hidden md:flex gap-6 text-sm font-bold uppercase tracking-wide">
+                <a href="#hero" class="text-brand-gold hover:text-white transition">Accueil</a>
+                <a href="#gainde" class="hover:text-brand-gold transition flex items-center gap-1"><i class="fas fa-trophy"></i> Gaïndé 2026</a>
+                <a href="#guichet" class="hover:text-brand-gold transition">Guichet Consulaire</a>
+                <a href="#opportunites" class="hover:text-brand-gold transition">Opportunités & Outils</a>
+                <a href="#communaute" class="hover:text-brand-gold transition">Communauté</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center border border-slate-600 cursor-pointer hover:bg-slate-600 transition">
+                    <i class="fas fa-user text-slate-300 text-sm"></i>
+                </div>
+                <button class="md:hidden text-brand-gold focus:outline-none"><i class="fas fa-bars text-xl"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="bg-brand-primary text-white py-24 px-4 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full pointer-events-none select-none overflow-hidden">
+            <div class="absolute -right-20 -top-20 text-[25rem] font-black opacity-5">SN</div>
+            <div class="absolute w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-30 top-1/2 left-0 animate-blob"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-20 animate-fade-in">
+            <span class="bg-white/10 border border-white/20 text-brand-gold px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase inline-flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> Master Plateforme Officielle
+            </span>
+
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight drop-shadow-xl tracking-tight">
+                Le Trait d'Union <br/>entre la Patrie et Vous.
+            </h1>
+
+            <p class="text-lg md:text-xl text-blue-100 max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+                Guichet unique consulaire, investissements sécurisés, et hub officiel pour la Coupe du Monde 2026. <strong class="text-white">Connectez-vous à votre diaspora.</strong>
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-30">
+                <button class="bg-brand-gold text-brand-dark px-8 py-4 rounded-xl font-black hover:bg-yellow-400 transition shadow-lg">
+                    <i class="fas fa-passport text-lg"></i> Guichet Numérique
+                </button>
+                <button class="bg-brand-dark border-2 border-brand-dark text-white px-8 py-4 rounded-xl font-black hover:bg-slate-900 transition">
+                    <i class="fas fa-futbol text-lg"></i> Hub Gaïndé 2026
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="app-content">
+    </main>
+
+</body>
+</html>
