@@ -1,0 +1,251 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="fr" class="scroll-smooth"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;JOKKO v3.0 - Super-App de la Diaspora&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Placeholder sécurisé pour la clé API (Netlify / CI-CD)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.apiKey = "REMPLACER_PAR_CLE_GEMINI";<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Fonction de génération du JOKKO-ID et déverrouillage de la plateforme</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.creerJokkoID = function(event) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(event) event.preventDefault(); // Empêche le rechargement du formulaire</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const nom = document.getElementById('regName').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const pays = document.getElementById('regCountry').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const gate = document.getElementById('securityGate');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const body = document.getElementById('mainBody');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const errorMsg = document.getElementById('errorMsg');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!nom) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errorMsg.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Génération de l'ID (Format: SN-PAYS-ANNEE-XXXX)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const year = new Date().getFullYear().toString().slice(-2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const randomNum = Math.floor(Math.random() * 9000) + 1000;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const jokkoID = `SN-${pays}-${year}-${randomNum}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Sauvegarde simulée dans la session</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.currentUser = { nom: nom, pays: pays, id: jokkoID };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Animation de transition</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gate.style.transition = "opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gate.style.opacity = "0";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gate.style.transform = "scale(1.05)";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gate.style.pointerEvents = "none";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gate.style.display = "none";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>body.classList.remove("overflow-hidden", "h-screen");</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Affichage du message de bienvenue</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const welcomeToast = document.getElementById('welcomeToast');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('toastName').innerText = nom;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('toastID').innerText = jokkoID;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>welcomeToast.classList.remove('translate-x-full', 'opacity-0');</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>welcomeToast.classList.add('translate-x-full', 'opacity-0');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, 5000);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Dispatch event pour initialiser les autres modules (qui seront ajoutés aux étapes suivantes)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>window.dispatchEvent(new Event('jokkoPlatformReady'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 600);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* CORE &amp; TYPO */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html, body { font-family: 'Roboto', sans-serif; background-color: #f8fafc; color: #1e3a8a; overflow-x: hidden; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* DESIGN SYSTEM JOKKO v3.0 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bg-brand-dark { background-color: #0f172a; }<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bg-brand-primary { background-color: #1e40af; }<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bg-brand-gold { background-color: #fbbf24; }<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-brand-gold { color: #fbbf24; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-brand-dark { color: #0f172a; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* DRAPEAU TEXT EFFECTS */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-flag-green { color: #10b981; text-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-flag-yellow { color: #fbbf24; text-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-flag-red { color: #ef4444; text-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* KYC GATE (SAS D'ENTRÉE) */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#securityGate {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; inset: 0; z-index: 10000;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-image: radial-gradient(circle at 50% 0%, #1e40af 0%, #0f172a 70%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; flex-direction: column; align-items: center; justify-content: center;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.gate-box {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.05);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.1);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 2.5rem; border-radius: 1.5rem;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 90%; max-width: 450px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* CUSTOM INPUTS */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.jokko-input {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(15, 23, 42, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.jokko-input:focus {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #fbbf24;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Style des options du select pour qu'elles soient lisibles */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.jokko-input option { background-color: #0f172a; color: white; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* ANIMATIONS */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="antialiased bg-slate-50 overflow-hidden h-screen" id="mainBody"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="securityGate"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="relative z-20 flex flex-col items-center justify-center w-full px-4 animate-fade-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-4 text-5xl text-brand-gold"&gt;&lt;i class="fas fa-fingerprint"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl md:text-5xl font-black mb-2 tracking-widest drop-shadow-lg whitespace-nowrap text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-flag-green"&gt;JOKK&lt;/span&gt;&lt;span class="text-flag-yellow"&gt;O&lt;/span&gt; &lt;span class="text-white"&gt;ID&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-400 mb-8 text-sm uppercase tracking-widest text-center max-w-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Réseau Consulaire &amp; Opportunités. Veuillez créer votre identité numérique.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;form class="gate-box text-left" onsubmit="window.creerJokkoID(event)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="errorMsg" class="text-red-400 text-xs font-bold mb-3 hidden"&gt;&lt;i class="fas fa-exclamation-triangle"&gt;&lt;/i&gt; Le nom est requis.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-[10px] text-slate-400 uppercase tracking-wider mb-1 font-bold"&gt;Nom Complet&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="regName" placeholder="Ex: Khadim Thiam" class="jokko-input w-full px-4 py-3 rounded-xl text-sm" required&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-[10px] text-slate-400 uppercase tracking-wider mb-1 font-bold"&gt;Pays de Résidence&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="regCountry" class="jokko-input w-full px-4 py-3 rounded-xl text-sm cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;optgroup label="Amérique du Nord"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="USA"&gt;États-Unis&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="CAN"&gt;Canada&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/optgroup&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;optgroup label="Europe"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="FRA"&gt;France&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="ITA"&gt;Italie&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="ESP"&gt;Espagne&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="GBR"&gt;Royaume-Uni&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="GER"&gt;Allemagne&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/optgroup&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;optgroup label="Afrique"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="SEN"&gt;Sénégal&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="CIV"&gt;Côte d'Ivoire&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/optgroup&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="submit" class="bg-gradient-to-r from-brand-gold to-yellow-500 text-brand-dark font-black px-6 py-3.5 rounded-xl hover:shadow-[0_0_20px_rgba(251,191,36,0.4)] transition-all w-full uppercase tracking-wider transform hover:-translate-y-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Générer mon Accès &lt;i class="fas fa-arrow-right ml-2"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-slate-500 text-[10px] uppercase tracking-widest border border-slate-700 px-3 py-1 rounded-full inline-block"&gt;Souveraineté des Données v3.0&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="welcomeToast" class="fixed top-24 right-4 z-[9999] bg-white border-l-4 border-brand-gold p-4 rounded-xl shadow-2xl transform translate-x-full opacity-0 transition-all duration-500 flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-brand-primary text-xl"&gt;&lt;i class="fas fa-user-check"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs text-slate-500 font-bold uppercase tracking-wider"&gt;Identité Confirmée&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="font-black text-brand-dark text-sm" id="toastName"&gt;Nom&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-brand-primary font-mono text-xs font-bold mt-0.5" id="toastID"&gt;SN-XXX-0000&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="bg-brand-dark text-white p-4 sticky top-0 z-[999] shadow-lg border-b border-slate-800 backdrop-blur-md bg-brand-dark/95"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="font-black text-xl md:text-2xl tracking-wider flex items-center gap-2 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-brand-gold"&gt;&lt;i class="fas fa-fingerprint"&gt;&lt;/i&gt;&lt;/span&gt; JOKKO</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="hidden md:flex gap-6 text-sm font-bold uppercase tracking-wide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#hero" class="text-brand-gold hover:text-white transition"&gt;Accueil&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#gainde" class="hover:text-brand-gold transition flex items-center gap-1"&gt;&lt;i class="fas fa-trophy text-yellow-500"&gt;&lt;/i&gt; Gaïndé 2026&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#guichet" class="hover:text-brand-gold transition"&gt;Guichet Consulaire&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#opportunites" class="hover:text-brand-gold transition"&gt;Opportunités &amp; Outils&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#communaute" class="hover:text-brand-gold transition"&gt;Communauté&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center border border-slate-600 cursor-pointer hover:bg-slate-600 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fas fa-user text-slate-300 text-sm"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="md:hidden text-brand-gold focus:outline-none"&gt;&lt;i class="fas fa-bars text-xl"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header id="hero" class="bg-brand-primary text-white py-24 px-4 relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-0 left-0 w-full h-full pointer-events-none select-none overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute -right-20 -top-20 text-[25rem] font-black opacity-5"&gt;SN&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-30 top-1/2 left-0 transform -translate-y-1/2 -translate-x-1/2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-5xl mx-auto text-center relative z-20 animate-fade-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="bg-white/10 border border-white/20 text-brand-gold px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6 inline-flex items-center gap-2 shadow-lg backdrop-blur-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"&gt;&lt;/span&gt; Master Plateforme Officielle</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight drop-shadow-xl tracking-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Le Trait d'Union &lt;br/&gt;entre la Patrie et Vous.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg md:text-xl text-blue-100 max-w-3xl mx-auto mb-10 font-light leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Guichet unique consulaire, investissements sécurisés, et hub officiel pour la Coupe du Monde 2026. &lt;strong class="font-bold text-white"&gt;L'état civil et économique du Sénégal dans votre poche.&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-col sm:flex-row justify-center gap-4 relative z-30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="bg-brand-gold text-brand-dark px-8 py-4 rounded-xl font-black hover:bg-yellow-400 transition shadow-xl flex items-center justify-center gap-2 uppercase tracking-wide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fas fa-passport text-lg"&gt;&lt;/i&gt; Guichet Numérique</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="bg-brand-dark border-2 border-brand-dark text-white px-8 py-4 rounded-xl font-black hover:bg-slate-800 transition shadow-xl flex items-center justify-center gap-2 uppercase tracking-wide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fas fa-futbol text-lg"&gt;&lt;/i&gt; Hub Gaïndé 2026</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main id="app-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
